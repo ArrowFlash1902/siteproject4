@@ -161,6 +161,89 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .page-endmark { display: flex; align-items: center; gap: 12px; margin-top: 71px; color: var(--muted); font-size: 9px; }
 .page-endmark span:first-child { color: var(--accent); }
 
+.about-page { padding-top: 47px; }
+.range-section { margin-bottom: 0; }
+.range-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.range-intro .eyebrow { margin-bottom: 17px; }
+.range-intro h1, .profile-heading h2 {
+  margin: 0;
+  font: 600 clamp(41px, 5vw, 60px)/1.08 "Manrope", sans-serif;
+  letter-spacing: -.065em;
+}
+.range-intro h1 span, .profile-heading h2 span { color: var(--accent); }
+.range-intro .page-lede { margin-top: 14px; }
+.range-skip { flex: 0 0 auto; margin: 0 0 8px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+.range-panel { overflow: hidden; border: 1px solid #343a35; border-radius: 5px; background: #141815; box-shadow: var(--shadow); }
+.range-hud { display: flex; min-height: 48px; align-items: center; justify-content: space-between; padding: 0 19px; border-bottom: 1px solid #2b312d; color: #d7d9d3; font: 10px "DM Mono", monospace; letter-spacing: .08em; }
+.range-brand { display: flex; align-items: center; gap: 9px; color: #a7aaa2; }
+.range-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #83b687; box-shadow: 0 0 10px rgba(131, 182, 135, .65); }
+.range-score { display: flex; align-items: center; gap: 7px; color: #f3eee1; }
+.range-score > span:first-child { color: #df896c; font-size: 15px; }
+.range-score-divider, .range-score-label { color: #868c83; }
+.range-score-label { margin-left: 5px; font-size: 8px; }
+.range-canvas { display: block; width: 100%; height: clamp(230px, 31vw, 365px); touch-action: none; cursor: crosshair; }
+.range-controls { display: flex; align-items: stretch; justify-content: space-between; gap: 18px; padding: 13px 15px; border-top: 1px solid #2b312d; }
+.weapon-select { display: flex; gap: 7px; }
+.weapon-button { display: flex; min-width: 115px; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 11px; border: 1px solid #353b36; border-radius: 3px; background: #1b201c; color: #c9ccc4; cursor: pointer; text-align: left; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.weapon-button > span { font: 10px "DM Mono", monospace; letter-spacing: .06em; }
+.weapon-button > span span { color: #858a82; }
+.weapon-button small { color: #878c83; font-size: 9px; }
+.weapon-button:hover { border-color: #777e74; }
+.weapon-button[aria-pressed="true"] { border-color: #d47a5d; background: #33221d; color: #f4e9df; }
+.weapon-button[aria-pressed="true"] small { color: #c99a85; }
+.range-fire { align-self: center; min-width: 112px; min-height: 43px; }
+.range-feedback { display: flex; min-height: 43px; align-items: center; gap: 22px; padding: 0 17px; border-top: 1px solid #2b312d; }
+.range-feedback p { flex: 1; margin: 0; color: #9da299; font-size: 10px; }
+.range-progress { width: min(185px, 34%); height: 3px; overflow: hidden; background: #343a35; }
+.range-progress span { display: block; width: 0; height: 100%; background: #d47a5d; transition: width .3s ease; }
+.range-hint { margin: 11px 2px 0; color: var(--muted); font: 8px "DM Mono", monospace; letter-spacing: .09em; }
+.range-hint span { padding: 0 5px; color: var(--accent); }
+.profile-content { padding-top: 74px; }
+.profile-content[hidden] { display: none; }
+.profile-content:not([hidden]) { display: block; opacity: 0; transform: translateY(14px); }
+.profile-content.is-visible { opacity: 1; transform: translateY(0); transition: opacity .65s ease, transform .65s ease; }
+.profile-heading .eyebrow { margin-bottom: 17px; }
+.profile-heading h2 { font-size: clamp(45px, 5.5vw, 66px); }
+.profile-heading .page-lede { margin-top: 14px; }
+.profile-stats { display: grid; grid-template-columns: .9fr 1.5fr 1fr; gap: 12px; margin-top: 35px; }
+.stat-card { position: relative; display: flex; min-height: 165px; flex-direction: column; padding: 19px; border: 1px solid var(--line); background: var(--surface); }
+.stat-card-score { background: var(--surface-alt); }
+.stat-label { color: var(--muted); font: 9px "DM Mono", monospace; letter-spacing: .08em; }
+.stat-card > strong { margin-top: 19px; font: 600 25px/1.1 "Manrope", sans-serif; letter-spacing: -.04em; }
+.stat-card-score > strong { margin-top: 11px; color: var(--accent); font-size: 36px; }
+.stat-foot { margin-top: auto; padding-top: 14px; color: var(--muted); font-size: 10px; }
+.score-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: auto; padding-top: 16px; }
+.score-breakdown span { display: flex; flex-direction: column; gap: 5px; }
+.score-breakdown small { color: var(--muted); font: 7px "DM Mono", monospace; letter-spacing: .04em; }
+.score-breakdown b { font-size: 12px; font-weight: 600; }
+.stat-card-medal { justify-content: flex-end; background: var(--accent-soft); }
+.stat-card-medal .stat-label { line-height: 1.5; }
+.stat-card-medal > strong { font-size: 19px; }
+.medal-mark { position: absolute; top: 16px; right: 18px; color: var(--accent); font-size: 25px; }
+.education-section, .interests-section { margin-top: 70px; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+.section-heading .eyebrow { margin: 0; }
+.section-heading h2 { margin: 0; font: 600 25px/1.15 "Manrope", sans-serif; letter-spacing: -.05em; }
+.education-timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin: 17px 0 0; padding: 0; list-style: none; }
+.education-timeline::before { position: absolute; top: 17px; right: 7%; left: 7%; height: 1px; background: var(--line); content: ""; }
+.timeline-card { position: relative; min-height: 151px; padding: 0 15px 15px; border: 1px solid var(--line); background: var(--surface); }
+.timeline-step { position: relative; z-index: 1; display: grid; width: 34px; height: 34px; place-items: center; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--accent); font: 9px "DM Mono", monospace; }
+.timeline-years { color: var(--accent); font: 8px "DM Mono", monospace; letter-spacing: .06em; }
+.timeline-card h3 { margin: 8px 0 0; font-size: 12px; font-weight: 600; line-height: 1.55; }
+.timeline-card p { margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.timeline-card-current { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+.timeline-card-current .timeline-step { border-color: var(--accent); }
+.interest-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 17px; }
+.interest-card { position: relative; min-height: 150px; padding: 17px 20px; border: 1px solid var(--line); background: var(--surface); }
+.interest-football { background: linear-gradient(120deg, var(--surface) 30%, var(--accent-soft)); }
+.interest-gaming { background: linear-gradient(120deg, var(--surface) 30%, var(--surface-alt)); }
+.interest-symbol { position: absolute; top: 13px; right: 18px; color: var(--accent); font-size: 24px; }
+.interest-label { color: var(--muted); font: 8px "DM Mono", monospace; letter-spacing: .08em; }
+.interest-card h3 { margin: 19px 0 3px; font: 600 20px "Manrope", sans-serif; letter-spacing: -.04em; }
+.interest-card p { margin: 0; color: var(--muted); font-size: 10px; }
+.interest-arrow { position: absolute; right: 19px; bottom: 17px; color: var(--accent); }
+.profile-content .page-endmark { margin-top: 45px; }
+
 .projects-heading { max-width: 700px; }
 .projects-heading .page-lede { max-width: 450px; }
 .project-list { margin-top: 55px; border-top: 1px solid var(--line); }
@@ -209,6 +292,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .aside-caption { margin-left: auto; max-width: 145px; }
   .about-grid { gap: 40px; }
   .project-card { gap: 30px; }
+  .profile-stats { grid-template-columns: 1fr 1.4fr; }
+  .stat-card-medal { min-height: 130px; }
+  .education-timeline { grid-template-columns: repeat(2, 1fr); }
+  .education-timeline::before { display: none; }
 }
 
 @media (max-width: 560px) {
@@ -235,6 +322,39 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .content-page { min-height: calc(100vh - 143px); padding: 55px 0 48px; }
   .page-heading h1 { font-size: clamp(47px, 13vw, 64px); }
   .page-lede { font-size: 13px; }
+  .about-page { padding-top: 38px; }
+  .range-intro { align-items: flex-start; flex-direction: column; gap: 17px; margin-bottom: 20px; }
+  .range-intro h1 { font-size: clamp(42px, 12vw, 55px); }
+  .range-intro .page-lede { margin-top: 11px; }
+  .range-skip { margin: 0; }
+  .range-hud { min-height: 42px; padding: 0 11px; font-size: 8px; }
+  .range-canvas { height: 225px; }
+  .range-controls { align-items: stretch; flex-direction: column; gap: 9px; padding: 10px; }
+  .weapon-select { gap: 5px; }
+  .weapon-button { min-width: 0; flex: 1; padding: 8px 6px; }
+  .weapon-button > span { font-size: 8px; }
+  .weapon-button small { font-size: 8px; }
+  .range-fire { min-height: 38px; }
+  .range-feedback { min-height: 40px; gap: 10px; padding: 0 10px; }
+  .range-feedback p { font-size: 9px; }
+  .range-progress { width: 70px; flex: 0 0 70px; }
+  .range-hint { font-size: 7px; letter-spacing: .04em; }
+  .profile-content { padding-top: 55px; }
+  .profile-stats { grid-template-columns: 1fr; gap: 9px; margin-top: 25px; }
+  .stat-card { min-height: 125px; padding: 16px; }
+  .stat-card-score { min-height: 155px; }
+  .stat-card > strong { margin-top: 13px; font-size: 23px; }
+  .stat-card-score > strong { font-size: 32px; }
+  .score-breakdown small { font-size: 7px; }
+  .education-section, .interests-section { margin-top: 49px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .section-heading h2 { font-size: 22px; }
+  .education-timeline { grid-template-columns: 1fr; gap: 8px; }
+  .timeline-card { min-height: 0; padding: 13px 14px 14px 59px; }
+  .timeline-step { position: absolute; top: 14px; left: 13px; margin: 0; }
+  .timeline-card h3 { margin-top: 6px; }
+  .interest-cards { grid-template-columns: 1fr; gap: 8px; }
+  .interest-card { min-height: 135px; }
   .about-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 49px; }
   .about-note h2 { margin-top: 20px; }
   .page-endmark { margin-top: 48px; }

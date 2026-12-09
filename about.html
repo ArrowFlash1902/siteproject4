@@ -7,6 +7,7 @@
   <title>About — Vasif Elshan Bananyarski</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -24,36 +25,125 @@
       </button>
     </header>
 
-    <main class="content-page">
-      <div class="page-heading">
-        <p class="eyebrow"><span class="section-number">01</span> A BIT ABOUT ME</p>
-        <h1>Learning by<br><span>making things.</span></h1>
-        <p class="page-lede">I’m Vasif — a first-year IT student at ADA University, based in Baku. I like understanding how things work, then finding a way to make them work better.</p>
-      </div>
+    <main class="content-page about-page">
+      <section class="range-section" data-range-game aria-labelledby="range-title">
+        <div class="range-intro">
+          <div>
+            <p class="eyebrow"><span class="section-number">01</span> ABOUT / FIELD TEST</p>
+            <h1 id="range-title">Take aim.<br><span>Unlock my profile.</span></h1>
+            <p class="page-lede">Hit five targets to reveal the rest. Or skip straight to the profile.</p>
+          </div>
+          <button class="text-link range-skip" type="button" data-skip-game>Skip game / View profile <span aria-hidden="true">→</span></button>
+        </div>
 
-      <section class="about-grid" aria-label="About Vasif">
-        <div class="about-note">
-          <span class="note-number">01 / APPROACH</span>
-          <h2>Start curious.<br>Stay hands-on.</h2>
-          <p>Right now, I’m building a foundation in technology and learning through small, practical projects. The goal is simple: keep asking good questions and keep getting better at answering them.</p>
+        <div class="range-panel">
+          <div class="range-hud">
+            <span class="range-brand"><span class="range-live-dot"></span> PRACTICE RANGE</span>
+            <span class="range-score"><span data-target-count>00</span><span class="range-score-divider">/</span>05 <span class="range-score-label">TARGETS</span></span>
+          </div>
+          <canvas class="range-canvas" width="960" height="420" tabindex="0" aria-label="Aim with your pointer and click to shoot targets"></canvas>
+          <div class="range-controls">
+            <div class="weapon-select" role="group" aria-label="Choose a weapon">
+              <button class="weapon-button" type="button" data-weapon="sheriff" aria-pressed="true"><span>SHERIFF</span><small>Balanced</small></button>
+              <button class="weapon-button" type="button" data-weapon="vandal" aria-pressed="false"><span>VANDAL</span><small>Rapid fire</small></button>
+              <button class="weapon-button" type="button" data-weapon="operator" aria-pressed="false"><span>OPERATOR <span>(OP)</span></span><small>One-shot</small></button>
+            </div>
+            <button class="button button-primary range-fire" type="button" data-fire>Fire <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="range-feedback">
+            <p data-range-status aria-live="polite">Aim with your mouse. Click the range to fire.</p>
+            <div class="range-progress" role="progressbar" aria-label="Targets hit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span data-range-progress></span>
+            </div>
+          </div>
         </div>
-        <div class="about-details">
-          <div class="detail-row">
-            <span class="detail-label">STUDYING</span>
-            <p>Information Technology<br><span>ADA University · First year</span></p>
-          </div>
-          <div class="detail-row">
-            <span class="detail-label">EXPLORING</span>
-            <p>Web development<br><span>Building with HTML, CSS &amp; JavaScript</span></p>
-          </div>
-          <div class="detail-row">
-            <span class="detail-label">BASED IN</span>
-            <p>Baku, Azerbaijan<br><span>Always open to learning together</span></p>
-          </div>
-          <a class="text-link about-link" href="projects.html">See what I’m working on <span aria-hidden="true">→</span></a>
-        </div>
+        <p class="range-hint">AIM WITH YOUR POINTER <span>·</span> CLICK TO FIRE <span>·</span> FIVE HITS TO UNLOCK</p>
       </section>
-      <div class="page-endmark" aria-hidden="true"><span>VEB</span><span>—</span><span>Learning in progress</span></div>
+
+      <section class="profile-content" id="profile-content" data-profile-content hidden aria-labelledby="profile-title">
+        <div class="profile-heading">
+          <p class="eyebrow"><span class="section-number">02</span> PROFILE UNLOCKED</p>
+          <h2 id="profile-title">Vasif Elshan<br><span>Bananyarski.</span></h2>
+          <p class="page-lede">First-year Information Technology student at ADA University.</p>
+        </div>
+
+        <section class="profile-stats" aria-label="Personal and academic highlights">
+          <article class="stat-card stat-card-birth">
+            <span class="stat-label">BORN</span>
+            <strong>25.08.2009</strong>
+            <span class="stat-foot">Baku, Azerbaijan</span>
+          </article>
+          <article class="stat-card stat-card-score">
+            <span class="stat-label">ADMISSION SCORE</span>
+            <strong>665.6</strong>
+            <div class="score-breakdown">
+              <span><small>9TH-GRADE EXAM</small><b>280.4</b></span>
+              <span><small>11TH-GRADE EXAM</small><b>285.6</b></span>
+              <span><small>SUBJECT BLOCK</small><b>380</b></span>
+            </div>
+          </article>
+          <article class="stat-card stat-card-medal">
+            <span class="medal-mark" aria-hidden="true">✳</span>
+            <span class="stat-label">REPUBLICAN PHYSICS OLYMPIAD</span>
+            <strong>Bronze Medalist</strong>
+            <span class="stat-foot">Physics</span>
+          </article>
+        </section>
+
+        <section class="education-section" aria-labelledby="education-title">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="section-number">03</span> EDUCATION</p>
+            <h2 id="education-title">The path so far.</h2>
+          </div>
+          <ol class="education-timeline">
+            <li class="timeline-card">
+              <span class="timeline-step">01</span>
+              <span class="timeline-years">GRADES 1–4</span>
+              <h3>Secondary School No. 167</h3>
+            </li>
+            <li class="timeline-card">
+              <span class="timeline-step">02</span>
+              <span class="timeline-years">GRADES 5–6</span>
+              <h3>School-Lyceum Complex under Baku Slavic University</h3>
+            </li>
+            <li class="timeline-card">
+              <span class="timeline-step">03</span>
+              <span class="timeline-years">GRADES 7–11</span>
+              <h3>Physics, Mathematics and Informatics Oriented Republican Lyceum</h3>
+            </li>
+            <li class="timeline-card timeline-card-current">
+              <span class="timeline-step">04</span>
+              <span class="timeline-years">PRESENT</span>
+              <h3>ADA University</h3>
+              <p>B.Sc. in Information Technology · 1st Year</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="interests-section" aria-labelledby="interests-title">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="section-number">04</span> OFF THE CLOCK</p>
+            <h2 id="interests-title">Things I’m into.</h2>
+          </div>
+          <div class="interest-cards">
+            <article class="interest-card interest-football">
+              <span class="interest-symbol" aria-hidden="true">◉</span>
+              <span class="interest-label">FOOTBALL</span>
+              <h3>Real Madrid</h3>
+              <p>Passionate fan</p>
+              <span class="interest-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="interest-card interest-gaming">
+              <span class="interest-symbol" aria-hidden="true">⌁</span>
+              <span class="interest-label">TACTICAL FPS</span>
+              <h3>Valorant</h3>
+              <p>For the strategy and teamwork</p>
+              <span class="interest-arrow" aria-hidden="true">↗</span>
+            </article>
+          </div>
+        </section>
+        <div class="page-endmark" aria-hidden="true"><span>VEB</span><span>—</span><span>Learning in progress</span></div>
+      </section>
     </main>
 
     <footer class="site-footer">
