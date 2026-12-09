@@ -246,22 +246,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 .projects-heading { max-width: 700px; }
 .projects-heading .page-lede { max-width: 450px; }
-.project-list { margin-top: 55px; border-top: 1px solid var(--line); }
-.project-card { display: grid; grid-template-columns: .9fr 1.1fr; gap: 58px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.project-visual { position: relative; display: flex; min-height: 235px; align-items: center; justify-content: center; overflow: hidden; background: var(--surface-alt); }
-.project-visual-portfolio { background: var(--accent-soft); }
-.visual-monogram { position: relative; z-index: 1; color: var(--text); font: 800 82px/1 "Manrope", sans-serif; letter-spacing: -.1em; }
-.visual-line { position: absolute; right: 10%; bottom: 20%; left: 10%; height: 1px; background: color-mix(in srgb, var(--accent) 35%, transparent); }
-.visual-label { position: absolute; right: 16px; bottom: 14px; color: var(--muted); font-size: 8px; }
-.project-visual-game { background: #e8e7e0; color: #45483c; }
-:root[data-theme="dark"] .project-visual-game { background: #292a24; color: #e5e3d8; }
-.game-visual-ring { width: 126px; height: 126px; border: 1px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 10%, transparent), 0 0 0 38px color-mix(in srgb, var(--accent) 6%, transparent); }
-.game-visual-mark { position: absolute; color: var(--accent); font: 600 78px/1 "Manrope", sans-serif; }
-.project-info { padding: 10px 0; }
+.project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; margin-top: 44px; }
+.project-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); transition: transform .2s ease, border-color .2s ease; }
+.project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.project-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--surface-alt); object-fit: cover; }
+.project-info { display: flex; flex: 1; flex-direction: column; padding: 19px; }
 .project-overline { display: flex; gap: 15px; color: var(--muted); font-size: 9px; }
 .project-overline span:first-child { color: var(--accent); }
-.project-info h2 { margin: 19px 0 10px; font: 600 25px/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
-.project-info > p { max-width: 420px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.project-info h2 { margin: 15px 0 9px; font: 600 22px/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+.project-info > p { flex: 1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.project-video-link { align-self: flex-start; min-height: 40px; margin-top: 21px; font-size: 10px; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
 .tag-list span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); font: 9px "DM Mono", monospace; }
 .guess-game { margin-top: 19px; }
@@ -291,7 +285,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .feature-aside p { margin: 0; }
   .aside-caption { margin-left: auto; max-width: 145px; }
   .about-grid { gap: 40px; }
-  .project-card { gap: 30px; }
+  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-stats { grid-template-columns: 1fr 1.4fr; }
   .stat-card-medal { min-height: 130px; }
   .education-timeline { grid-template-columns: repeat(2, 1fr); }
@@ -358,10 +352,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .about-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 49px; }
   .about-note h2 { margin-top: 20px; }
   .page-endmark { margin-top: 48px; }
-  .project-list { margin-top: 39px; }
-  .project-card { grid-template-columns: 1fr; gap: 20px; padding: 19px 0 25px; }
-  .project-visual { min-height: 200px; }
-  .project-info { padding: 0; }
+  .project-list { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
